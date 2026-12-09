@@ -15,11 +15,11 @@ DATA churn_main;
 set churn_main;
 if (GENDER = 'M') then D_GENDER = 1;
 else D_GENDER = 0;
-education = (education = 2);
-education = (education = 3);
-education = (education = 4);
-education = (education = 5);
-education = (education = 6);
+education2 = (education = 2);
+education3 = (education = 3);
+education4 = (education = 4);
+education5 = (education = 5);
+education6 = (education = 6);
 
 run;
 
@@ -44,7 +44,7 @@ run;
 *Full Logistic Model;
 title "logistic Regression with the full model.";
 proc logistic;
-	model CHURN (event='1') = D_GENDER EDUCATION LAST_PRICE_PLAN_CHNG_DAY_CNT TOT_ACTV_SRV_CNT AGE PCT_CHNG_IB_SMS_CNT PCT_CHNG_BILL_AMT COMPLAINT / rsquare;
+	model CHURN (event='1') = D_GENDER education3 education4 education5 education6 LAST_PRICE_PLAN_CHNG_DAY_CNT TOT_ACTV_SRV_CNT AGE PCT_CHNG_IB_SMS_CNT PCT_CHNG_BILL_AMT COMPLAINT / rsquare;
 run;
 
 *Reduced Model;
